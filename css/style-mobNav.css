@@ -1,6 +1,25 @@
 /* (part of Version 7 Redesign) */
 @import url("./style-mobNav-scrolled.css");
 
+:root {
+    background-color: #ececea;
+}
+
+:root.dark-mode,
+:root:has(body.dark-mode) {
+    background-color: #121521;
+}
+
+:root.dark-mode body {
+    background-color: #121521;
+}
+
+@media (prefers-color-scheme: dark) {
+    :root:not(.light-mode) {
+        background-color: #121521;
+    }
+}
+
 body.dark-mode {
     background: #121521 !important;
 }

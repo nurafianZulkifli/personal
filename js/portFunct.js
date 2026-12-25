@@ -54,9 +54,7 @@ document.addEventListener("DOMContentLoaded", function () {
     });
 
     // Sort functionality
-    sortDropdown.addEventListener("change", function () {
-        const sortValue = this.value;
-
+    function sortCards(sortValue) {
         const sortedCards = [...cards].sort((a, b) => {
             if (sortValue === "newest") {
                 return new Date(b.dataset.date) - new Date(a.dataset.date);
@@ -72,7 +70,12 @@ document.addEventListener("DOMContentLoaded", function () {
         cardsContainer.innerHTML = "";
         sortedCards.forEach(card => cardsContainer.appendChild(card));
         updateGridClass();
+    }
+
+    sortDropdown.addEventListener("change", function () {
+        sortCards(this.value);
     });
+    sortCards(sortDropdown.value);
 
     // Search functionality
     searchInput.addEventListener("input", function () {

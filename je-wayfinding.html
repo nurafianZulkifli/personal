@@ -415,7 +415,8 @@
             display: flex;
             gap: 28px;
             align-items: flex-start;
-            justify-content: center;
+            justify-content: flex-start;
+            max-width: 1000px;
         }
 
         .cs-row>video {
@@ -468,6 +469,33 @@
         .cs-posts img {
             width: 100%;
             border-radius: 14px;
+        }
+
+        .cs-coverage {
+            width: min(85%, 420px);
+            margin: 28px auto 0;
+        }
+
+        .cs-coverage img {
+            display: block;
+            width: min(100%, 420px);
+            height: auto;
+            border-radius: 14px;
+        }
+
+        .cs-coverage figcaption {
+            max-width: 420px;
+            margin-top: 10px;
+            font-size: .9rem;
+            color: var(--muted);
+            line-height: 1.5;
+        }
+
+        @media (min-width: 801px) {
+            .cs-coverage {
+                width: 100%;
+                max-width: 1000px;
+            }
         }
 
         .cs-learn {
@@ -723,7 +751,7 @@
                 <h3>Featured in</h3>
             </div>
             <div class="summary-value">
-                <h4>8days</h4>
+                <h4>8days, Lianhe Zaobao</h4>
             </div>
         </div>
     </section>
@@ -759,7 +787,8 @@
                 <p>A collaborative wayfinding project by me and Adiel Rusyaidi, together with LTA, to help residents and
                     visitors navigate Jurong East's highly connected transport and commercial district.</p>
                 <p>Getting from the MRT station to the two bus interchanges should be one of the simplest journeys in
-                    the area. Instead, commuters face a web of overhead bridges, escalators and covered walkways, with few
+                    the area. Instead, commuters face a web of overhead bridges, escalators and covered walkways, with
+                    few
                     cues on which way leads to which interchange.
                 <p>By simplifying complex pedestrian routes through <strong>clear, accessible signage</strong>, the
                     initiative aimed to improve everyday navigation and the overall user experience.</p>
@@ -949,6 +978,12 @@
                 alt="Reddit post about the wayfinding signs at Jurong East Bus Interchange" loading="lazy">
         </div>
         <script async src="https://www.instagram.com/embed.js"></script>
+
+        <figure class="cs-coverage">
+            <img src="eicw/je-wayfind/lhz.jpg"
+                alt="Lianhe Zaobao coverage of the wayfinding signs at Jurong East Bus Interchange" loading="lazy">
+            <figcaption>Lianhe Zaobao coverage of the wayfinding signs at Jurong East Bus Interchange.</figcaption>
+        </figure>
     </section>
 
     <section class="cs-sec alt" id="conclusion">
@@ -986,7 +1021,8 @@
             </div>
         </div>
         <p class="cs-end reveal">Special thanks to LTA for their support and feedbacks throughout the project timeline,
-            and my collaborator, Adiel for his collaboration and contributions to the project.</p>
+            and my collaborator, Adiel for his collaboration and main contributions to the project. Most of his designs
+            are his, and I mostly facilitated the execution and implementations of the overall project.</p>
     </section>
 
     <footer class="cs-foot reveal">

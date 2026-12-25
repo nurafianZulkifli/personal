@@ -33,3 +33,11 @@
     }
 }
 
+@media (max-width: 994px) and (prefers-reduced-motion: reduce) {
+    nav.mobile-bottom-nav ul,
+    nav.mobile-bottom-nav .label,
+    nav.mobile-bottom-nav .icon,
+    nav.mobile-bottom-nav li a {
+        transition: none;
+    }
+}

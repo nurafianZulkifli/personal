@@ -84,6 +84,24 @@
     var ticking = false;
     var isMobile = window.innerWidth <= 994;
     var lastViewportScale = viewport ? viewport.scale : 1;
+    var viewportOffset = 0;
+
+    function updateViewport() {
+        if (!isMobile || !viewport || viewport.scale !== 1) {
+            if (viewportOffset) {
+                viewportOffset = 0;
+                nav.style.removeProperty('--mobile-nav-viewport-offset');
+            }
+            return;
+        }
+
+        // In-app WebViews can anchor fixed elements to a viewport larger than the visible one.
+        var visibleBottom = viewport.offsetTop + viewport.height;
+        var difference = nav.getBoundingClientRect().bottom - visibleBottom;
+        if (Math.abs(difference) < 1) return;
+        viewportOffset += difference;
+        nav.style.setProperty('--mobile-nav-viewport-offset', viewportOffset + 'px');
+    }
 
     function scrollPosition() {
         var root = document.scrollingElement || document.documentElement;
@@ -125,11 +143,14 @@
         ticking = true;
         window.requestAnimationFrame(function () {
             ticking = false;
+            updateViewport();
             onScroll();
         });
     }
 
+    updateViewport();
     window.addEventListener('scroll', scheduleUpdate, { passive: true });
+    window.addEventListener('pageshow', scheduleUpdate);
     if (scroller) scroller.addEventListener('scroll', scheduleUpdate, { passive: true });
     if (viewport) {
         viewport.addEventListener('scroll', scheduleUpdate, { passive: true });
@@ -138,6 +159,7 @@
                 lastViewportScale = viewport.scale;
                 anchor = scrollPosition();
             }
+            scheduleUpdate();
         }, { passive: true });
     }
     window.addEventListener('resize', function () {

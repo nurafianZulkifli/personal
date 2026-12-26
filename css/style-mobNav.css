@@ -3,7 +3,6 @@
 
 :root {
     background-color: #ececea;
-    --mobile-nav-safe-area: env(safe-area-inset-bottom, 0px);
 }
 
 :root.dark-mode,
@@ -276,13 +275,13 @@ body.dark-mode .list-group-item:hover {
         position: fixed;
         left: 0;
         right: 0;
-        bottom: 0;
+        bottom: var(--mobile-nav-viewport-offset, 0px);
         z-index: 1000;
         background: transparent;
         display: flex !important;
         justify-content: center;
         pointer-events: none;
-        padding-bottom: var(--mobile-nav-safe-area);
+        padding-bottom: var(--mobile-nav-safe-area, env(safe-area-inset-bottom, 0px));
     }
 
     .mobile-bottom-nav::before {
@@ -292,6 +291,7 @@ body.dark-mode .list-group-item:hover {
         right: 0;
         bottom: 0;
         height: 120px;
+        z-index: 0;
         background: linear-gradient(to top, rgba(255, 255, 255, 0.7) 0%, rgba(255, 255, 255, 0) 100%);
         -webkit-backdrop-filter: blur(20px);
         backdrop-filter: blur(20px);
@@ -305,6 +305,8 @@ body.dark-mode .list-group-item:hover {
     }
 
     .mobile-bottom-nav ul {
+        position: relative;
+        z-index: 1;
         background: #f1f1f133;
         backdrop-filter: blur(15px);
         border-radius: 50px;
@@ -394,7 +396,7 @@ body.dark-mode .list-group-item:hover {
 
     body:has(> .mobile-bottom-nav),
     body.dark-mode:has(> .mobile-bottom-nav) {
-        padding-bottom: calc(100px + var(--mobile-nav-safe-area));
+        padding-bottom: calc(100px + var(--mobile-nav-safe-area, env(safe-area-inset-bottom, 0px)));
     }
 }
 /* Mobile/tablet: navbar collapses to a logo-only pill styled like the floating back button */

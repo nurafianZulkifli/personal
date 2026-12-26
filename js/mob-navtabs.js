@@ -83,6 +83,7 @@
     var anchor = 0;
     var ticking = false;
     var isMobile = window.innerWidth <= 994;
+    var lastViewportScale = viewport ? viewport.scale : 1;
 
     function scrollPosition() {
         var root = document.scrollingElement || document.documentElement;
@@ -92,9 +93,6 @@
             position = scroller.scrollTop;
             height = scroller.clientHeight;
             root = scroller;
-        } else if (viewport && viewport.scale === 1) {
-            position = viewport.pageTop;
-            height = viewport.height;
         }
         return Math.max(0, Math.min(position, Math.max(0, root.scrollHeight - height)));
     }
@@ -102,7 +100,7 @@
     anchor = scrollPosition();
 
     function onScroll() {
-        if (!isMobile) return;
+        if (!isMobile || (viewport && viewport.scale !== 1)) return;
         var current = scrollPosition();
         if (current <= threshold) {
             nav.classList.remove('labels-hidden');
@@ -135,7 +133,12 @@
     if (scroller) scroller.addEventListener('scroll', scheduleUpdate, { passive: true });
     if (viewport) {
         viewport.addEventListener('scroll', scheduleUpdate, { passive: true });
-        viewport.addEventListener('resize', scheduleUpdate, { passive: true });
+        viewport.addEventListener('resize', function () {
+            if (viewport.scale !== lastViewportScale) {
+                lastViewportScale = viewport.scale;
+                anchor = scrollPosition();
+            }
+        }, { passive: true });
     }
     window.addEventListener('resize', function () {
         var mobile = window.innerWidth <= 994;
@@ -144,6 +147,8 @@
             if (!mobile) nav.classList.remove('labels-hidden');
             anchor = scrollPosition();
         }
+        if (viewport && viewport.scale !== 1) return;
+        scheduleUpdate();
     });
 })();
 

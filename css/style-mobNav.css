@@ -3,6 +3,7 @@
 
 :root {
     background-color: #ececea;
+    --mobile-nav-safe-area: env(safe-area-inset-bottom, 0px);
 }
 
 :root.dark-mode,
@@ -281,6 +282,7 @@ body.dark-mode .list-group-item:hover {
         display: flex !important;
         justify-content: center;
         pointer-events: none;
+        padding-bottom: var(--mobile-nav-safe-area);
     }
 
     .mobile-bottom-nav::before {
@@ -385,13 +387,14 @@ body.dark-mode .list-group-item:hover {
         color: #fff;
     }
 
-    /* Safari safe area adjustment for address bar */
+    /* Keep the safe area outside the pill so it does not stretch in in-app browsers. */
     .mobile-bottom-nav ul {
-        padding-bottom: max(4px, env(safe-area-inset-bottom));
+        padding-bottom: 4px;
     }
 
-    body {
-        padding-bottom: max(80px, calc(80px + env(safe-area-inset-bottom)));
+    body:has(> .mobile-bottom-nav),
+    body.dark-mode:has(> .mobile-bottom-nav) {
+        padding-bottom: calc(100px + var(--mobile-nav-safe-area));
     }
 }
 /* Mobile/tablet: navbar collapses to a logo-only pill styled like the floating back button */
